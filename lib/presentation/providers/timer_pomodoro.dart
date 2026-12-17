@@ -106,5 +106,3 @@ class TimerPomodoro extends ChangeNotifier {
     notifyListeners();
   }
 }
-
-//Code for the notifications
