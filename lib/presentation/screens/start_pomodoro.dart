@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:touhoudoro/presentation/providers/timer_pomodoro.dart';
 import 'package:touhoudoro/presentation/screens/pomodoro_settings.dart';
 import 'package:touhoudoro/presentation/widgets/themed_background.dart';
+import 'package:touhoudoro/themes/app_theme_extension.dart';
 
 class StartPomodoro extends StatelessWidget {
   const StartPomodoro({super.key});
@@ -13,7 +14,7 @@ class StartPomodoro extends StatelessWidget {
     final timerProvider = context.watch<TimerPomodoro>();
 
     final Size size = MediaQuery.sizeOf(context);
-
+    final theme = Theme.of(context).extension<AppThemeExtension>()!;
     void navigateToSettings() {
       Navigator.push(
         context,
@@ -29,29 +30,41 @@ class StartPomodoro extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
+                Container(width: 230),
                 IconButton(
                   onPressed: () => navigateToSettings(),
-                  icon: Icon(Icons.abc),
+                  icon: Icon(
+                    Icons.settings_sharp,
+                    color: Colors.white,
+                    shadows: [
+                      Shadow(offset: Offset(-1, -1), color: Colors.black),
+                      Shadow(offset: Offset(1, -1), color: Colors.black),
+                      Shadow(offset: Offset(1, 1), color: Colors.black),
+                      Shadow(offset: Offset(-1, 1), color: Colors.black),
+                    ],
+                  ),
                 ),
-                Container(width: 100),
-                Icon(Icons.abc_sharp),
               ],
             ),
-            Container(
-              height: size.height - 180,
-              alignment: Alignment.center,
-              child: Text(
-                timerProvider.formatedTime,
-                style: TextStyle(
-                  color: timerProvider.isBreak
-                      ? Theme.of(context).colorScheme.secondary
-                      : Theme.of(context).colorScheme.primary,
-                  fontSize: 50,
-                  fontWeight: FontWeight.bold,
-                ),
+            SizedBox(height: size.height / 3.1),
+            Text(
+              timerProvider.formatedTime,
+              style: TextStyle(
+                color: timerProvider.isBreak
+                    ? theme.secondaryTextColor
+                    : Theme.of(context).colorScheme.primary,
+                shadows: [
+                  Shadow(offset: Offset(-1.5, -1.5), color: Colors.black),
+                  Shadow(offset: Offset(1.5, -1.5), color: Colors.black),
+                  Shadow(offset: Offset(1.5, 1.5), color: Colors.black),
+                  Shadow(offset: Offset(-1.5, 1.5), color: Colors.black),
+                ],
+                fontSize: 73,
+                fontWeight: FontWeight.bold,
               ),
             ),
-            //Spacer(),
+            SizedBox(height: size.height / 5),
+
             Row(
               spacing: 30,
               mainAxisAlignment: MainAxisAlignment.center,

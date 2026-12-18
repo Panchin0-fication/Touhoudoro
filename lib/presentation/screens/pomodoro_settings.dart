@@ -62,7 +62,7 @@ class PomodoroSettings extends StatelessWidget {
               builder: (context, provider, child) {
                 return DropdownButton<MyThemes>(
                   icon: Icon(Icons.keyboard_arrow_down),
-                  style: TextStyle(color: Colors.black, fontSize: 18),
+                  style: TextStyle(fontSize: 18),
                   value: provider.preferences.theme,
                   items: MyThemes.values.map((theme) {
                     return DropdownMenuItem(
