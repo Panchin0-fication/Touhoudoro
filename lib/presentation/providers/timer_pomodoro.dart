@@ -51,9 +51,12 @@ class TimerPomodoro extends ChangeNotifier {
     _isFresh = false;
     if (_isActive) return;
     _isActive = true;
+    //To load the notification sound preference
+    await preferencesProvider.loadPreferences();
 
     //Create notification
     notificationService.scheduleNotification(
+      preferencesProvider.preferences.notificationSound.name,
       1,
       !isBreak ? 'Pomodoro Terminado' : 'Descanso terminado',
       !isBreak ? 'Sigue un descanso' : 'Continua con tu pomodoro',

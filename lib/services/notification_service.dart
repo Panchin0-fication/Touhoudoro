@@ -20,10 +20,10 @@ class NotificationService {
         InitializationSettings(android: androidSettings, iOS: iosSettings);
     await notificationsPlugin.initialize(settings: initializationSettings);
 
-    //Mukyu sound to the notifications
-    const channel = AndroidNotificationChannel(
+    //Sound channels
+    const channelMukyu = AndroidNotificationChannel(
       'mukyu',
-      'Alertas',
+      'Mukyu',
       description: 'Notificaciones con sonido propio',
       importance: Importance.high,
       playSound: true,
@@ -34,10 +34,71 @@ class NotificationService {
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
         >()
-        ?.createNotificationChannel(channel);
+        ?.createNotificationChannel(channelMukyu);
+
+    const channelBaka = AndroidNotificationChannel(
+      'baka',
+      'Baka',
+      description: 'Notificaciones con sonido propio',
+      importance: Importance.high,
+      playSound: true,
+      sound: RawResourceAndroidNotificationSound('baka'),
+    );
+
+    await notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(channelBaka);
+
+    const channelPichuun = AndroidNotificationChannel(
+      'pichuun',
+      'Pichuun',
+      description: 'Notificaciones con sonido propio',
+      importance: Importance.high,
+      playSound: true,
+      sound: RawResourceAndroidNotificationSound('pichuun'),
+    );
+
+    await notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(channelPichuun);
+
+    const channelOku = AndroidNotificationChannel(
+      'oku_Alarm',
+      'Alertas',
+      description: 'Notificaciones con sonido propio',
+      importance: Importance.high,
+      playSound: true,
+      sound: RawResourceAndroidNotificationSound('oku_Alarm'),
+    );
+
+    await notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(channelOku);
+
+    const channelLife = AndroidNotificationChannel(
+      'life_item',
+      'Alertas',
+      description: 'Notificaciones con sonido propio',
+      importance: Importance.high,
+      playSound: true,
+      sound: RawResourceAndroidNotificationSound('life_item'),
+    );
+
+    await notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(channelLife);
   }
 
   Future<void> scheduleNotification(
+    String soundNotification,
     int id,
     String title,
     String body,
@@ -52,12 +113,12 @@ class NotificationService {
       scheduledDate: scheduledDate,
       notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
-          'mukyu',
+          soundNotification,
           title,
           channelDescription: body,
           importance: Importance.max,
           priority: Priority.high,
-          sound: RawResourceAndroidNotificationSound('mukyu'),
+          sound: RawResourceAndroidNotificationSound(soundNotification),
           playSound: true,
         ),
         iOS: DarwinNotificationDetails(),

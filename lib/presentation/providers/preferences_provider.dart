@@ -15,11 +15,18 @@ class PreferencesProvider extends ChangeNotifier {
       orElse: () => MyThemes.suika,
     );
 
+    final soundName = prefs.getString('notification');
+    final selectedSound = NotificationSounds.values.firstWhere(
+      (element) => element.name == soundName,
+      orElse: () => NotificationSounds.mukyu,
+    );
+
     _preferences = UserPreferences(
       theme: selectedTheme,
       pomodoroDuration: prefs.getInt('pomodoroDuration') ?? 25,
       shortBreakDuration: prefs.getInt('shortBreakDuration') ?? 5,
       longBreakDuration: prefs.getInt('longBreakDuration') ?? 15,
+      notificationSound: selectedSound,
     );
 
     notifyListeners();
@@ -55,5 +62,13 @@ class PreferencesProvider extends ChangeNotifier {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt('longBreakDuration', value);
+  }
+
+  Future<void> updateNotificationSound(NotificationSounds sound) async {
+    _preferences = preferences.copyWith(notificationSound: sound);
+    notifyListeners();
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('notification', sound.name);
   }
 }

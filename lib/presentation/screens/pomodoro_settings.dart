@@ -80,6 +80,30 @@ class PomodoroSettings extends StatelessWidget {
             ),
           ),
           Divider(height: 2),
+          ListTile(
+            title: Text('Sonido de notificación'),
+            trailing: Consumer<PreferencesProvider>(
+              builder: (context, provider, child) {
+                return DropdownButton<NotificationSounds>(
+                  icon: Icon(Icons.keyboard_arrow_down),
+                  style: TextStyle(fontSize: 18),
+                  value: provider.preferences.notificationSound,
+                  items: NotificationSounds.values.map((sound) {
+                    return DropdownMenuItem(
+                      value: sound,
+                      child: Text(sound.name.replaceAll('_', ' ')),
+                    );
+                  }).toList(),
+                  onChanged: (sound) {
+                    if (sound != null) {
+                      provider.updateNotificationSound(sound);
+                    }
+                  },
+                );
+              },
+            ),
+          ),
+          Divider(height: 2),
         ],
       ),
     );
